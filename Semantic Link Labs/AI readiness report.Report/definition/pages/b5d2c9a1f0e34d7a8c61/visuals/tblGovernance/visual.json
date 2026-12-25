@@ -1,0 +1,298 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "tblGovernance",
+  "position": {
+    "x": 688,
+    "y": 258,
+    "z": 0,
+    "height": 150,
+    "width": 1200,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Sensitivity_Label"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Sensitivity_Label",
+              "nativeQueryRef": "Sensitivity_Label",
+              "displayName": "Sensitivity label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Label_Assessed"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Label_Assessed",
+              "nativeQueryRef": "Label_Assessed",
+              "displayName": "Label assessed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Has_RLS"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Has_RLS",
+              "nativeQueryRef": "Has_RLS",
+              "displayName": "RLS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Has_OLS"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Has_OLS",
+              "nativeQueryRef": "Has_OLS",
+              "displayName": "OLS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Role_Count"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Role_Count",
+              "nativeQueryRef": "Role_Count",
+              "displayName": "Roles"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Unprotected_PII_Columns"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Unprotected_PII_Columns",
+              "nativeQueryRef": "Unprotected_PII_Columns",
+              "displayName": "Unprotected PII columns"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "DLP_Assessed"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.DLP_Assessed",
+              "nativeQueryRef": "DLP_Assessed",
+              "displayName": "DLP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Endorsement"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Endorsement",
+              "nativeQueryRef": "Endorsement",
+              "displayName": "Endorsement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Endorsement_Note"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Endorsement_Note",
+              "nativeQueryRef": "Endorsement_Note",
+              "displayName": "Endorsement note"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Security & governance'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fRuntblGovernance",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "_Rows Governance"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dim_SemanticModels",
+              "Schema": "extension",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "_Rows Governance"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

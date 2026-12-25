@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "tblVerification",
+  "position": {
+    "x": 32,
+    "y": 424,
+    "z": 0,
+    "height": 150,
+    "width": 1856,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "QnA_Enabled"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.QnA_Enabled",
+              "nativeQueryRef": "QnA_Enabled",
+              "displayName": "Q&A on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Prep_Source"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Prep_Source",
+              "nativeQueryRef": "Prep_Source",
+              "displayName": "Prep for AI read from"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Has_AI_Instructions"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Has_AI_Instructions",
+              "nativeQueryRef": "Has_AI_Instructions",
+              "displayName": "AI instructions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "AI_Instructions_Length"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.AI_Instructions_Length",
+              "nativeQueryRef": "AI_Instructions_Length",
+              "displayName": "Instruction length"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Synonym_Coverage_Pct"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Synonym_Coverage_Pct",
+              "nativeQueryRef": "Synonym_Coverage_Pct",
+              "displayName": "Synonym coverage %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Last_Refresh_Status"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Last_Refresh_Status",
+              "nativeQueryRef": "Last_Refresh_Status",
+              "displayName": "Last refresh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Last_Refresh_Time"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Last_Refresh_Time",
+              "nativeQueryRef": "Last_Refresh_Time",
+              "displayName": "Refreshed at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Copilot_For_Readers"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Copilot_For_Readers",
+              "nativeQueryRef": "Copilot_For_Readers",
+              "displayName": "Copilot for readers"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Verification & refresh status'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fRunVerification",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "_Rows Verification"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dim_SemanticModels",
+              "Schema": "extension",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "_Rows Verification"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

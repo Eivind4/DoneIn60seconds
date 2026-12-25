@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AI readiness report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f6547e0-c19d-4607-9f64-af5da656fb83"
+  }
+}

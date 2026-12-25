@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "dim_SemanticModels",
+      "measures": [
+        {
+          "name": "Score Color",
+          "expression": "IF ( [Overall AI Readiness Score] >= [Acceptable Score Threshold], \"#107C10\", \"#D13438\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Pillar Score",
+          "expression": "VAR _k = SELECTEDVALUE ( fact_RunWeights[Weight_Key] )\nRETURN\n    SWITCH ( _k,\n        \"Model BPA Rules\", CALCULATE ( [Model BPA Rules Score], REMOVEFILTERS ( fact_RunWeights ) ),\n        \"AI Schema\", CALCULATE ( [AI Schema Score], REMOVEFILTERS ( fact_RunWeights ) ),\n        \"Verified Answers\", CALCULATE ( [Verified Answers Score], REMOVEFILTERS ( fact_RunWeights ) ),\n        \"Model Bloat\", CALCULATE ( [Model Bloat Score], REMOVEFILTERS ( fact_RunWeights ) ),\n        \"Security & Governance\", CALCULATE ( [Security & Governance Score], REMOVEFILTERS ( fact_RunWeights ) ) )",
+          "dataType": "Double",
+          "formatString": "#,0.0"
+        },
+        {
+          "name": "Pillar Score Color",
+          "expression": "VAR _s = VAR _k = SELECTEDVALUE ( fact_RunWeights[Weight_Key] )\n    RETURN\n        SWITCH ( _k,\n            \"Model BPA Rules\", CALCULATE ( [Model BPA Rules Score], REMOVEFILTERS ( fact_RunWeights ) ),\n            \"AI Schema\", CALCULATE ( [AI Schema Score], REMOVEFILTERS ( fact_RunWeights ) ),\n            \"Verified Answers\", CALCULATE ( [Verified Answers Score], REMOVEFILTERS ( fact_RunWeights ) ),\n            \"Model Bloat\", CALCULATE ( [Model Bloat Score], REMOVEFILTERS ( fact_RunWeights ) ),\n            \"Security & Governance\", CALCULATE ( [Security & Governance Score], REMOVEFILTERS ( fact_RunWeights ) ) )\nVAR _t = CALCULATE ( [Acceptable Score Threshold], REMOVEFILTERS ( fact_RunWeights ) )\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= _t, \"#107C10\", \"#D13438\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Overall",
+          "expression": "VAR _s = [Overall AI Readiness Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG BPA",
+          "expression": "VAR _s = [Model BPA Rules Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG AI Schema",
+          "expression": "VAR _s = [AI Schema Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Verified",
+          "expression": "VAR _s = [Verified Answers Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Bloat",
+          "expression": "VAR _s = [Model Bloat Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Governance",
+          "expression": "VAR _s = [Security & Governance Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Copilot Flag Rank",
+          "expression": "VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "Copilot Flag",
+          "expression": "SWITCH ( ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ),\n    1, \"⚠ Approved for Copilot, but below acceptable – take action\",\n    2, \"✔ Above acceptable – consider approving for Copilot\",\n    3, \"Not ready – improve before approving\",\n    4, \"✔ Approved and above acceptable\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Copilot Flag",
+          "expression": "SWITCH ( ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ), 1, \"#FDE7E9\", 2, \"#DEECF9\", 3, \"#F3F2F1\", 4, \"#DFF6DD\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Approved Below Acceptable",
+          "expression": "COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 1 ) ) + 0",
+          "dataType": "Integer"
+        },
+        {
+          "name": "Ready Not Approved",
+          "expression": "COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 2 ) ) + 0",
+          "dataType": "Integer"
+        },
+        {
+          "name": "BG Approved Below Acceptable",
+          "expression": "IF ( COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 1 ) ) + 0 > 0, \"#FDE7E9\", \"#DFF6DD\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Ready Not Approved",
+          "expression": "IF ( COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 2 ) ) + 0 > 0, \"#DEECF9\", \"#F3F2F1\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG High Priority",
+          "expression": "IF ( [High Priority Open Actions] > 0, \"#FDE7E9\", \"#DFF6DD\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Approved for Copilot (text)",
+          "expression": "SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot], \"–\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Copilot & MCP for readers (text)",
+          "expression": "SELECTEDVALUE ( dim_SemanticModels[Copilot_MCP_Tools], \"–\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Selected Model",
+          "expression": "SELECTEDVALUE ( dim_SemanticModels[Dataset_Name], \"Pick one model\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Priority Color",
+          "expression": "SWITCH ( SELECTEDVALUE ( fact_ModelActions[Priority] ), \"High\", \"#FDE7E9\", \"Medium\", \"#FFF4CE\", \"Low\", \"#F3F2F1\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Severity Order",
+          "expression": "VAR _sev = SELECTEDVALUE ( fact_BPARules[Severity] )\nRETURN\n    COALESCE (\n        CALCULATE ( MAX ( fact_RunWeights[Weight_Value] ),\n            fact_RunWeights[Weight_Category] = \"Severity Weight\",\n            fact_RunWeights[Weight_Key] = _sev ),\n        MAX ( fact_BPARules[Severity_Weight] ) )",
+          "dataType": "Double",
+          "formatString": "0"
+        },
+        {
+          "name": "Severity Color",
+          "expression": "VAR _o = ( VAR _sev = SELECTEDVALUE ( fact_BPARules[Severity] )\nRETURN\n    COALESCE (\n        CALCULATE ( MAX ( fact_RunWeights[Weight_Value] ),\n            fact_RunWeights[Weight_Category] = \"Severity Weight\",\n            fact_RunWeights[Weight_Key] = _sev ),\n        MAX ( fact_BPARules[Severity_Weight] ) ) )\nVAR _max = CALCULATE ( MAX ( fact_RunWeights[Weight_Value] ), fact_RunWeights[Weight_Category] = \"Severity Weight\" )\nVAR _min = CALCULATE ( MIN ( fact_RunWeights[Weight_Value] ), fact_RunWeights[Weight_Category] = \"Severity Weight\" )\nRETURN IF ( NOT ISBLANK ( _o ), SWITCH ( TRUE (), _o >= _max, \"#FDE7E9\", _o <= _min, \"#F3F2F1\", \"#FFF4CE\" ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "_Rows Actions",
+          "expression": "VAR _l = [Latest RunId]\nRETURN IF ( ISFILTERED ( dim_Runs ), COUNTROWS ( fact_ModelActions ), CALCULATE ( COUNTROWS ( fact_ModelActions ), fact_ModelActions[RunId] = _l ) )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "_Rows Governance",
+          "expression": "VAR _l = [Latest RunId]\nRETURN IF ( ISFILTERED ( dim_Runs ), COUNTROWS ( fact_ModelGovernance ), CALCULATE ( COUNTROWS ( fact_ModelGovernance ), fact_ModelGovernance[RunId] = _l ) )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "_Rows Verification",
+          "expression": "VAR _l = [Latest RunId]\nRETURN IF ( ISFILTERED ( dim_Runs ), COUNTROWS ( fact_ModelVerificationStatus ), CALCULATE ( COUNTROWS ( fact_ModelVerificationStatus ), fact_ModelVerificationStatus[RunId] = _l ) )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "_Rows Context",
+          "expression": "VAR _l = [Latest RunId]\nRETURN IF ( ISFILTERED ( dim_Runs ), COUNTROWS ( fact_ModelContext ), CALCULATE ( COUNTROWS ( fact_ModelContext ), fact_ModelContext[RunId] = _l ) )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "Action Model Score",
+          "expression": "CALCULATE ( [Overall AI Readiness Score], TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )",
+          "dataType": "Double",
+          "formatString": "#,0.0"
+        },
+        {
+          "name": "Action Model Approved",
+          "expression": "CALCULATE ( SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot], \"–\" ), TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Action Model Flag",
+          "expression": "CALCULATE ( ( SWITCH ( ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ),\n    1, \"⚠ Approved for Copilot, but below acceptable – take action\",\n    2, \"✔ Above acceptable – consider approving for Copilot\",\n    3, \"Not ready – improve before approving\",\n    4, \"✔ Approved and above acceptable\" ) ), TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Action Model Score",
+          "expression": "CALCULATE ( ( VAR _s = [Overall AI Readiness Score]\nRETURN IF ( NOT ISBLANK ( _s ), IF ( _s >= [Acceptable Score Threshold], \"#DFF6DD\", \"#FDE7E9\" ) ) ), TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "BG Action Model Flag",
+          "expression": "CALCULATE ( ( SWITCH ( ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ), 1, \"#FDE7E9\", 2, \"#DEECF9\", 3, \"#F3F2F1\", 4, \"#DFF6DD\" ) ), TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Action Urgency",
+          "expression": "VAR _f = CALCULATE ( ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ), TREATAS ( VALUES ( fact_ModelActions[Dataset_Id] ), dim_SemanticModels[Dataset_Id] ) )\nVAR _rank = SWITCH ( _f, 1, 0, 2, 1, 3, 2, 3 )\nRETURN _rank * 10 + MIN ( fact_ModelActions[Priority_Rank] )",
+          "dataType": "Integer"
+        },
+        {
+          "name": "Accent Approved Below",
+          "expression": "IF ( COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 1 ) ) + 0 > 0, \"#D13438\", \"#107C10\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "Accent Ready Not Approved",
+          "expression": "IF ( COUNTROWS ( FILTER ( VALUES ( dim_SemanticModels[Dataset_Id] ), CALCULATE ( VAR _s = [Overall AI Readiness Score]\nVAR _t = [Acceptable Score Threshold]\nVAR _a = SELECTEDVALUE ( dim_SemanticModels[Approved_For_Copilot] )\nRETURN\n    IF ( NOT ISBLANK ( _s ),\n        SWITCH ( TRUE (),\n            _a = \"On\" && _s < _t, 1,\n            _a <> \"On\" && _s >= _t, 2,\n            _s < _t, 3,\n            4 ) ) ) = 2 ) ) + 0 > 0, \"#0078D4\", \"#A19F9D\" )",
+          "dataType": "Text"
+        },
+        {
+          "name": "% AI Ready (label)",
+          "expression": "FORMAT ( [% Models AI Ready], \"0%\" ) & \" of scanned\"",
+          "dataType": "Text"
+        },
+        {
+          "name": "Open for Readers (label)",
+          "expression": "FORMAT ( [Models Open for Copilot Readers], \"0\" ) & \" open for readers\"",
+          "dataType": "Text"
+        }
+      ]
+    }
+  ]
+}

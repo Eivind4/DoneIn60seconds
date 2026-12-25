@@ -2,3 +2,7 @@
 site/
 .build/
 __pycache__/
+
+# Power BI local, user-specific files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
