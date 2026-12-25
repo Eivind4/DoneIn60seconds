@@ -1,0 +1,328 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "tblContext",
+  "position": {
+    "x": 32,
+    "y": 590,
+    "z": 0,
+    "height": 466,
+    "width": 1856,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Consumer_Type"
+                }
+              },
+              "queryRef": "fact_ModelContext.Consumer_Type",
+              "nativeQueryRef": "Consumer_Type",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Consumer_Name"
+                }
+              },
+              "queryRef": "fact_ModelContext.Consumer_Name",
+              "nativeQueryRef": "Consumer_Name",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Consumer_Workspace_Name"
+                }
+              },
+              "queryRef": "fact_ModelContext.Consumer_Workspace_Name",
+              "nativeQueryRef": "Consumer_Workspace_Name",
+              "displayName": "Workspace"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Stage"
+                }
+              },
+              "queryRef": "fact_ModelContext.Stage",
+              "nativeQueryRef": "Stage",
+              "displayName": "Stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Has_Instructions"
+                }
+              },
+              "queryRef": "fact_ModelContext.Has_Instructions",
+              "nativeQueryRef": "Has_Instructions",
+              "displayName": "Instructions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Has_Data_Source_Instructions"
+                }
+              },
+              "queryRef": "fact_ModelContext.Has_Data_Source_Instructions",
+              "nativeQueryRef": "Has_Data_Source_Instructions",
+              "displayName": "Data source instructions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Selected_Tables"
+                }
+              },
+              "queryRef": "fact_ModelContext.Selected_Tables",
+              "nativeQueryRef": "Selected_Tables",
+              "displayName": "Tables"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Selected_Columns"
+                }
+              },
+              "queryRef": "fact_ModelContext.Selected_Columns",
+              "nativeQueryRef": "Selected_Columns",
+              "displayName": "Columns"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Selected_Measures"
+                }
+              },
+              "queryRef": "fact_ModelContext.Selected_Measures",
+              "nativeQueryRef": "Selected_Measures",
+              "displayName": "Measures"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Few_Shot_Count"
+                }
+              },
+              "queryRef": "fact_ModelContext.Few_Shot_Count",
+              "nativeQueryRef": "Few_Shot_Count",
+              "displayName": "Example queries"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Link_Basis"
+                }
+              },
+              "queryRef": "fact_ModelContext.Link_Basis",
+              "nativeQueryRef": "Link_Basis",
+              "displayName": "Linked by"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Used by – reports, data agents and ontologies (data agent setup is context similar to the Copilot settings)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fRuntblContext",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "_Rows Context"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dim_SemanticModels",
+              "Schema": "extension",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "_Rows Context"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

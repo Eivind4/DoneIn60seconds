@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "barCopilotAccess",
+  "position": {
+    "x": 1160,
+    "y": 739,
+    "z": 0,
+    "height": 317,
+    "width": 728,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_SemanticModels"
+                    }
+                  },
+                  "Property": "Approved_For_Copilot"
+                }
+              },
+              "queryRef": "dim_SemanticModels.Approved_For_Copilot",
+              "nativeQueryRef": "Approved_For_Copilot",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_SemanticModels"
+                    }
+                  },
+                  "Property": "Copilot_MCP_Tools"
+                }
+              },
+              "queryRef": "dim_SemanticModels.Copilot_MCP_Tools",
+              "nativeQueryRef": "Copilot_MCP_Tools"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_SemanticModels"
+                    }
+                  },
+                  "Property": "Active Models Count"
+                }
+              },
+              "queryRef": "dim_SemanticModels.Active Models Count",
+              "nativeQueryRef": "Active Models Count"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_SemanticModels"
+                  }
+                },
+                "Property": "Active Models Count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Copilot access (active models)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

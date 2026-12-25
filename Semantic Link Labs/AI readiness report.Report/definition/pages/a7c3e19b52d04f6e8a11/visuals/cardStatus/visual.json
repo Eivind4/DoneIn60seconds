@@ -1,0 +1,469 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "cardStatus",
+  "position": {
+    "x": 32,
+    "y": 412,
+    "z": 0,
+    "height": 644,
+    "width": 420,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "dim_SemanticModels"
+                    }
+                  },
+                  "Property": "Approved for Copilot (text)"
+                }
+              },
+              "queryRef": "dim_SemanticModels.Approved for Copilot (text)",
+              "nativeQueryRef": "Approved for Copilot (text)",
+              "displayName": "Approved for Copilot"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "dim_SemanticModels"
+                    }
+                  },
+                  "Property": "Copilot & MCP for readers (text)"
+                }
+              },
+              "queryRef": "dim_SemanticModels.Copilot & MCP for readers (text)",
+              "nativeQueryRef": "Copilot & MCP for readers (text)",
+              "displayName": "Copilot & MCP for readers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Endorsement Status"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Endorsement Status",
+              "nativeQueryRef": "Endorsement Status",
+              "displayName": "Endorsement"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_AISchemaObjects"
+                    }
+                  },
+                  "Property": "AI Schema Objects"
+                }
+              },
+              "queryRef": "fact_AISchemaObjects.AI Schema Objects",
+              "nativeQueryRef": "AI Schema Objects",
+              "displayName": "AI schema objects"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Data Agents Using Model"
+                }
+              },
+              "queryRef": "fact_ModelContext.Data Agents Using Model",
+              "nativeQueryRef": "Data Agents Using Model",
+              "displayName": "Data agents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelContext"
+                    }
+                  },
+                  "Property": "Reports Using Model"
+                }
+              },
+              "queryRef": "fact_ModelContext.Reports Using Model",
+              "nativeQueryRef": "Reports Using Model",
+              "displayName": "Reports"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelVerificationStatus"
+                    }
+                  },
+                  "Property": "Synonym Coverage %"
+                }
+              },
+              "queryRef": "fact_ModelVerificationStatus.Synonym Coverage %",
+              "nativeQueryRef": "Synonym Coverage %",
+              "displayName": "Synonym coverage %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelGovernance"
+                    }
+                  },
+                  "Property": "Unprotected PII Columns"
+                }
+              },
+              "queryRef": "fact_ModelGovernance.Unprotected PII Columns",
+              "nativeQueryRef": "Unprotected PII Columns",
+              "displayName": "Unprotected PII"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelActions"
+                    }
+                  },
+                  "Property": "Open Actions"
+                }
+              },
+              "queryRef": "fact_ModelActions.Open Actions",
+              "nativeQueryRef": "Open Actions",
+              "displayName": "Open actions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ModelActions"
+                    }
+                  },
+                  "Property": "High Priority Open Actions"
+                }
+              },
+              "queryRef": "fact_ModelActions.High Priority Open Actions",
+              "nativeQueryRef": "High Priority Open Actions",
+              "displayName": "High priority"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "maxTiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model info'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ea27eba59a16596d8729",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "Approved for Copilot (text)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "77aac11c29ceaf827d9f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "Copilot & MCP for readers (text)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c4a7efa5b46b1a4f0e98",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelGovernance"
+              }
+            },
+            "Property": "Endorsement Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f1726669c3bd9a58b24b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_AISchemaObjects"
+              }
+            },
+            "Property": "AI Schema Objects"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0fa939c48c16e4388640",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelContext"
+              }
+            },
+            "Property": "Data Agents Using Model"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "691c381522c1ff849475",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelContext"
+              }
+            },
+            "Property": "Reports Using Model"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7ac5f0878d1519c32df2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelVerificationStatus"
+              }
+            },
+            "Property": "Synonym Coverage %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9bc0f4a88f91971936d2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelGovernance"
+              }
+            },
+            "Property": "Unprotected PII Columns"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e6e6846675a28b7131dd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelActions"
+              }
+            },
+            "Property": "Open Actions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "49adafa41b52378b313d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_ModelActions"
+              }
+            },
+            "Property": "High Priority Open Actions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

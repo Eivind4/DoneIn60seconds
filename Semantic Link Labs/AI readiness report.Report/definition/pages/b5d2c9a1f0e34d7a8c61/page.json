@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b5d2c9a1f0e34d7a8c61",
+  "displayName": "Model details",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fRunId",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_Runs"
+              }
+            },
+            "Property": "RunId"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "fDrillModel",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "Dataset_Name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "pbModelDetails",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "pbpModel",
+        "boundFilter": "fDrillModel",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_SemanticModels"
+              }
+            },
+            "Property": "Dataset_Name"
+          }
+        }
+      }
+    ]
+  }
+}
